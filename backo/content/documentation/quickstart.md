@@ -9,7 +9,9 @@ weight = 1
 
 ## Installation
 
-You need Python 3.12 or later and a terminal. Create an empty project directory and a virtual environment:
+You need Python 3.12 or higher. Create an empty project folder and a virtual environment as follows:
+
+Linux:
 
 ```bash
 mkdir book_catalog
@@ -20,15 +22,25 @@ pip install backo
 
 ```
 
-On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. The generated YAML storage path may also need adapting on Windows.
+Windows:
+
+```bash
+mkdir book_catalog
+cd book_catalog
+python -m venv venv_dir
+venv_dir\Scripts\activate
+pip install backo
+```
+
+The generated YAML storage path may also need adapting on Windows.
 
 Optional database dependencies can be installed with `pip install 'backo[mongo]'` or `pip install 'backo[postgres]'`.
 
 {% <devlab.callout type="warning" title="Using databases"> %}
-Backo doesn't install or start the database itself. You must have the database running somewhere and be accessible.
+Backo does not automatically install or start the database. You must have the database already up and accessible.
 {% </devlab.callout> %}
 
-## Step 1 - Generate the application
+## Step 1 - Generating the application
 
 Run the interactive initializer:
 
@@ -56,9 +68,9 @@ Enter the following values when prompted:
 | Add another collection | No |
 | Is this configuration ok? | Yes |
 
-The initializer displays the configuration before generating files. The prompt labels above are abbreviated for readability.
+The initializer will display the configuration before generating the appropriate files. The above prompt labels are abbreviated for readability purposes.
 
-## Step 2 - Explore the generated project
+## Step 2 - Exploring the generated project
 
 ```text
 book_catalog/
@@ -73,14 +85,14 @@ book_catalog/
 | File | Purpose |
 | --- | --- |
 | `backoffice.py` | Creates the `Backoffice`, registers collections and checks their syntax. |
-| `main.py` | Creates the Flask application, implements demo JWT authentication and builds API routes. |
+| `main.py` | Creates the Flask application, implements a demo JWT authentication and builds API routes. |
 | `migrate.py` | Provides a command-line scaffold for checking and migrating existing data. |
-| `collections_set/books.py` | Defines the book model, database connector and collection permissions. |
+| `collections_set/books.py` | Defines the book model, database connectors and collection permissions. |
 | `collections_set/__init__.py` | Exports the generated collections. |
 
-## Step 3 - Understand the implementation
+## Step 3 - Understanding the implementation
 
-The following excerpts show the essential parts of the generated code, with logging and permission callbacks omitted for clarity. Keep the actual generated files for this tutorial.
+The following code snippets show the essential parts of the generated code, with logging and permission callbacks omitted for clarity. Keep the actual generated files for this tutorial.
 
 ### Define the collection
 
@@ -101,9 +113,9 @@ connector = DBYmlDirConnector("/tmp/book_catalog/books")
 books = Collection("books", books_item, connector)
 ```
 
-`Item` describes the data model, `Collection` associates it with a storage connector, and `DBYmlDirConnector` stores each item in a separate YAML file. The generated permission callbacks allow creation, modification and deletion by default.
+`Item` describes the data model, `Collection` associates the item with a storage connector, and `DBYmlDirConnector` stores each item in a separate YAML file. The generated permission callbacks allow creation, modification and deletion by default.
 
-### Register the collection
+### Registering the collection
 
 The essential code in `backoffice.py` is:
 
@@ -116,7 +128,7 @@ my_backoffice.register_collection(books)
 my_backoffice.check_syntax()
 ```
 
-### Generate REST routes
+### Generating REST routes
 
 The generated `main.py` creates a Flask application and registers the routes using:
 
@@ -124,11 +136,11 @@ The generated `main.py` creates a Flask application and registers the routes usi
 my_backoffice.build_routes(flask, "", check_user_token)
 ```
 
-The `check_user_token` callback validates the JWT stored in the `jwt_token` cookie and populates Backo's `current_user` object. You do not need to implement CRUD routes manually.
+The `check_user_token` callback validates the JWT stored in the `jwt_token` cookie and populates Backo's `current_user` object. You do **not** need to implement CRUD routes manually.
 
 ## Step 4 - Run the application
 
-For a local tutorial, change the generated `flask.run` host from `0.0.0.0` to `127.0.0.1` in `main.py`:
+The following code assumes the host is running in a local environment (i.e., 127.0.0.1):
 
 ```python
 if __name__ == "__main__":
@@ -141,13 +153,13 @@ Start the server:
 python main.py
 ```
 
-The API is now available under `http://127.0.0.1:5000/book_catalog`.
+The API is now available at `http://127.0.0.1:5000/book_catalog`.
 
 ## Step 5 - Example workflow
 
-Open another terminal in the project directory. The following commands use a POSIX-compatible shell and curl.
+Open another terminal in the project folder. The following commands use a POSIX-compatible shell and curl.
 
-### Log in
+### Logging in
 
 ```bash
 BASE=http://127.0.0.1:5000
@@ -158,9 +170,9 @@ curl -c cookies.txt -X POST "$BASE/login" \
   -d '{"login":"demo","password":"demo"}'
 ```
 
-The generated login route returns `{"login":"ok"}` and sets a JWT cookie. It does **not** verify credentials: this is a development scaffold, not real authentication.
+The generated login route returns `{"login":"ok"}` and sets a JWT cookie. It does **not** verify credentials: this is a development scaffold, not a real authentication.
 
-### Create a book
+### Creating a book
 
 ```bash
 curl -b cookies.txt -X POST "$API/books" \
@@ -174,7 +186,7 @@ Copy the `_id` from the returned object and set it in your shell:
 BOOK_ID='<returned _id>'
 ```
 
-### List and filter books
+### Listing and filtering books
 
 ```bash
 curl -b cookies.txt "$API/books"
@@ -182,7 +194,7 @@ curl -b cookies.txt --get "$API/books" \
   --data-urlencode 'title=The Hobbit'
 ```
 
-### Read and update a book
+### Reading and updating a book
 
 ```bash
 curl -b cookies.txt "$API/books/$BOOK_ID"
@@ -192,20 +204,20 @@ curl -b cookies.txt -X PUT "$API/books/$BOOK_ID" \
   -d '{"pages":320}'
 ```
 
-### Delete a book
+### Deleting a book
 
 ```bash
 curl -b cookies.txt -X DELETE "$API/books/$BOOK_ID"
 ```
 
-### Export metadata and OpenAPI
+### Exporting metadata and OpenAPI
 
 ```bash
 curl "$API/_meta"
 curl "$API/_openapi" -o openapi.json
 ```
 
-### Log out
+### Logging out
 
 ```bash
 curl -b cookies.txt -c cookies.txt "$BASE/logout"
@@ -235,9 +247,9 @@ backo_init --expert
 backo_init --template_dir /path/to/templates /path/to/project
 ```
 
-Expert mode adds prompts for required fields, default values, selections and actions. Selections define field paths; actions generate function stubs for custom business logic. In the supplied 0.4.1 templates, default values entered in the wizard are not rendered into the field definitions, so add them manually when needed. The `Datetime` and `List` types are offered by the wizard but are not imported by the default collection template; add the corresponding imports if you use them.
+Expert mode adds prompts for required fields, default values, selections and actions. Selections define field paths; actions generate function stubs for custom business logic. In the supplied 0.4.1 templates, default values entered in the wizard are not rendered into the field definitions, you need to add them manually when needed. The `Datetime` and `List` types are offered by the wizard but are not imported by the default collection template; add the corresponding imports if you use them.
 
-The optional destination directory must already exist. The template directory option selects custom Jinja templates. Run the initializer in an empty directory: it writes generated files directly and can overwrite existing files.
+The optional destination folder must already exist. The `--template_dir` option selects custom Jinja templates. Run the initializer in an empty folder; it writes generated files directly and can overwrite existing files.
 
 To check existing data with the generated migration script:
 
@@ -248,7 +260,7 @@ python migrate.py --collection books --mode dry_run
 ## Why Backo?
 
 - Interactive project scaffolding with `backo_init`.
-- Typed data models and validation based on Stricto.
+- Typed data models and validation based on _Stricto_.
 - Automatic REST routing and OpenAPI generation.
 - Replaceable database connectors.
 - Extensible permissions, actions, selections and migrations.
