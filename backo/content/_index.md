@@ -49,27 +49,85 @@ type = "content"
 ## Quick installation
 
 
-
+{% <devlab.tabs sync="linux-windows" label="linux-windows"> %}
+{% <devlab.tab name="Linux" value="linux" selected={true}> %}
 {% <devlab.tabs sync="local-shell" label="Development server command"> %}
 {% <devlab.tab name="simple" value="simple" selected={true}> %}
 ```bash
+mkdir my_app
+cd my_app
+python3 -m venv .venv
+source .venv/bin/activate
+
+# With files and Sqlite3
 pip install backo
-# work with files and Sqlite3
 ```
 {% </devlab.tab> %}
 {% <devlab.tab name="mongoDB" value="mongo" selected={true}> %}
 ```bash
+mkdir my_app
+cd my_app
+python3 -m venv .venv
+source .venv/bin/activate
+
 pip install 'backo[mongo]'
 # WARNING : You must have a mongoDB available somewhere
 ```
 {% </devlab.tab> %}
 {% <devlab.tab name="postgres" value="postgres"> %}
 ```bash
+mkdir my_app
+cd my_app
+python3 -m venv .venv
+source .venv/bin/activate
+
 pip install 'backo[postgres]'
 # WARNING : You must have a postgres database available somewhere
 
 ```
 {% </devlab.tab> %}
+{% </devlab.tabs> %}
+{% </devlab.tab> %}
+
+{% <devlab.tab name="Windows" value="windows" > %}
+{% <devlab.tabs sync="local-shell" label="Development server command"> %}
+{% <devlab.tab name="simple" value="simple" selected={true}> %}
+```powershell
+mkdir my_app
+cd my_app
+python -m venv venv_dir
+venv_dir\Scripts\activate
+
+# With files and Sqlite3
+pip install backo
+```
+{% </devlab.tab> %}
+{% <devlab.tab name="mongoDB" value="mongo" selected={true}> %}
+```powershell
+mkdir my_app
+cd my_app
+python -m venv venv_dir
+venv_dir\Scripts\activate
+
+pip install 'backo[mongo]'
+# WARNING : You must have a mongoDB available somewhere
+```
+{% </devlab.tab> %}
+{% <devlab.tab name="postgres" value="postgres"> %}
+```powershell
+mkdir my_app
+cd my_app
+python -m venv venv_dir
+venv_dir\Scripts\activate
+
+pip install 'backo[postgres]'
+# WARNING : You must have a postgres database available somewhere
+
+```
+{% </devlab.tab> %}
+{% </devlab.tabs> %}
+{% </devlab.tab> %}
+
 {% </devlab.tabs> %}
 
 

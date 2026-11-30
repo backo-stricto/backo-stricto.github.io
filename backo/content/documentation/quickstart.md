@@ -11,26 +11,33 @@ weight = 1
 
 You need Python 3.12 or higher. Create an empty project folder and a virtual environment as follows:
 
-Linux:
 
+{% <devlab.tabs sync="linux-windows" label="linux-windows"> %}
+{% <devlab.tab name="Linux" value="linux" selected={true}> %}
 ```bash
-mkdir book_catalog
-cd book_catalog
+mkdir my_app
+cd my_app
 python3 -m venv .venv
 source .venv/bin/activate
+
+# With files and Sqlite3
 pip install backo
-
 ```
+{% </devlab.tab> %}
 
-Windows:
-
-```bash
-mkdir book_catalog
-cd book_catalog
+{% <devlab.tab name="Windows" value="windows" > %}
+```powershell
+mkdir my_app
+cd my_app
 python -m venv venv_dir
 venv_dir\Scripts\activate
+
+# With files and Sqlite3
 pip install backo
 ```
+{% </devlab.tab> %}
+
+{% </devlab.tabs> %}
 
 The generated YAML storage path may also need adapting on Windows.
 
