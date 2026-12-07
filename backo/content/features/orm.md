@@ -12,7 +12,7 @@ Unlike traditional ORMs, which primarily target SQL databases, Backo introduces 
 
 ## Declarative Data Modeling
 
-Backo relies on the Stricto library to describe data structures declaratively. Each entity is defined through an `Item`, which specifies its attributes, types, constraints and default values.
+Backo relies on the Stricto library to describe data structures declaratively. Each entity is defined through an `Item`, which specifies its attributes, types, constraints, and default values.
 
 An `Item` represents both a data model and an active persistent object. It provides methods to manipulate its content and manage its persistence lifecycle.
 
@@ -27,7 +27,7 @@ Relationships are defined using two dedicated field types:
 - `Ref`: a reference to a single entity.
 - `RefsList`: a reference to multiple entities.
 
-Their combination allows developers to define standard relational cardinalities:
+Their combination allows developers to define standard relational cardinality:
 
 | Relationship | Definition |
 |---|---|
@@ -74,4 +74,4 @@ Backo extends the responsibilities of a conventional ORM by integrating addition
 - Fine-grained access control.
 - File and binary object management.
 
-The data model becomes the central definition of the backend application, reducing duplication between persistence, validation, authorization and API layers.
+The data model becomes the central definition of the backend application, reducing duplication between persistence, validation, authorization, and API layers.

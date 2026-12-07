@@ -115,7 +115,7 @@ Security policies are defined within the data model rather than duplicated acros
 ## Benefits
 
 - **Fine-grained authorization:** independent permissions for every attribute.
-- **Dynamic security:** permissions adapt to users, roles and business context.
+- **Dynamic security:** permissions adapt to users, roles, and business context.
 - **Centralized policies:** authorization rules are maintained alongside data definitions.
 - **Reusable models:** multiple user profiles can interact with the same entity definition.
 - **Reduced boilerplate:** field-level security does not require dedicated controllers.

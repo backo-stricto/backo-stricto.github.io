@@ -111,7 +111,7 @@ The resulting collection can also be exposed through Backo's automatically gener
 
 - **Non-invasive integration:** enrich existing data without modifying its original schema.
 - **Data ownership:** maintain application-specific information in a dedicated database.
-- **Storage independence:** combine SQL, NoSQL, files and external REST APIs.
+- **Storage independence:** combine SQL, NoSQL, files, and external REST APIs.
 - **Unified data modeling:** manipulate distributed attributes through a single `Item`.
 - **Legacy modernization:** extend existing information systems without restructuring them.
 - **Reduced boilerplate:** avoid implementing dedicated data aggregation mechanisms.
