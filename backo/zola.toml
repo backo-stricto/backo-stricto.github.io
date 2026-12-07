@@ -1,4 +1,4 @@
-base_url = "https://backo-stricto.github.io/backo-website/"
+base_url = "https://backo-stricto.github.io/"
 title = "Backo"
 description = "Project notes and documentation."
 default_language = "en"
