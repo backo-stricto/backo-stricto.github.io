@@ -103,7 +103,7 @@ backoffice.build_routes(app)
 
 ## Cross-Database Relationships
 
-Despite being stored in three different storage systems, users, projects and tasks belong to the same logical data model.
+Despite being stored in three different storage systems, users, projects, and tasks belong to the same logical data model.
 
 Backo manages their relationships through `Ref` and `RefsList`, which define bidirectional associations between collections. These relationships are handled by Backo rather than by database-native foreign keys.
 
@@ -119,7 +119,7 @@ Backo also supports existing database integration through `Transformer` and the 
 
 ## Benefits
 
-- **Polyglot persistence:** combine SQL, NoSQL, files and external APIs.
+- **Polyglot persistence:** combine SQL, NoSQL, files, and external APIs.
 - **Cross-database relationships:** connect entities independently of their storage.
 - **Legacy integration:** reuse existing databases within a unified application.
 - **Storage independence:** keep business logic separate from persistence technologies.

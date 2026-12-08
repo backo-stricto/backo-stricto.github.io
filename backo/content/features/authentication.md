@@ -6,7 +6,7 @@ weight = 15
 
 ## Overview
 
-Backo separates authentication from authorization. Authentication establishes the identity of the connected user, while authorization determines which resources, fields and business operations that user can access.
+Backo separates authentication from authorization. Authentication establishes the identity of the connected user, while authorization determines which resources, fields, and business operations that user can access.
 
 {% <devlab.callout type="info" title="You have to code"> %}
 Backo does not impose a specific authentication mechanism. The application is responsible for authenticating users and populating `current_user`.

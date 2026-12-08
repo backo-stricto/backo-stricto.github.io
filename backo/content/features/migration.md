@@ -16,7 +16,7 @@ Backo addresses this problem through the `migrate()` method of the `Backoffice`,
 
 A migration is defined through a Python function that receives a dictionary representing a stored record and returns its updated representation.
 
-{% <devlab.diagram id="migration" label="Migration" description="Migrate datas."> %}
+{% <devlab.diagram id="migration" label="Migration" description="Migrate data."> %}
 flowchart LR
     A[(Existing Database)] --> B[Raw Dictionary]
     B --> C[Migration Function]
@@ -111,7 +111,7 @@ These reports help developers review changes before committing them and document
 
 ## Important Considerations
 
-Migration operates directly through database handlers. It bypasses normal item-level processing, authorization and relationship management. Metadata is not refreshed automatically.
+Migration operates directly through database handlers. It bypasses normal item-level processing, authorization, and relationship management. Metadata is not refreshed automatically.
 
 Migration scripts must therefore explicitly preserve business and relational consistency whenever necessary.
 

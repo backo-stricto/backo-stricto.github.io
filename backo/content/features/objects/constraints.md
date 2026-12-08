@@ -8,7 +8,7 @@ weight = 1
 
 Backo relies on Stricto, a Python library for defining strongly typed and structured data models. Unlike conventional schema validation libraries, Stricto embeds validation rules directly into data types.
 
-Each field describes not only the nature of its data but also its constraints, default value, transformations and dynamic behavior. Validation is integrated into object manipulation rather than implemented as a separate processing step.
+Each field describes not only the nature of its data but also its constraints, default value, transformations, and dynamic behavior. Validation is integrated into object manipulation rather than implemented as a separate processing step.
 
 ## Field Types
 
@@ -113,7 +113,7 @@ This model illustrates several validation capabilities:
 
 ## Integration
 
-By incorporating Stricto's type system into its `Item` models, Backo centralizes data structures, validation rules, transformations and business constraints within a single declarative definition.
+By incorporating Stricto's type system into its `Item` models, Backo centralizes data structures, validation rules, transformations, and business constraints within a single declarative definition.
 
 These rules become an integral part of the object lifecycle, benefiting both direct Python manipulation and RESTful API operations.
 

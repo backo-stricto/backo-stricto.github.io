@@ -20,10 +20,10 @@ Backo distinguishes between two complementary permission mechanisms:
 
 | Parameter | Description |
 |---|---|
-| `can_see/exist` | Determines whether the action make sens. |
+| `can_see/exist` | Determines whether the action make sense. |
 | `can_execute` | Determines whether the current user is authorized to execute the action. |
 
-Both permissions can depend on the authenticated user, their roles and the state of the entity.
+Both permissions can depend on the authenticated user, their roles, and the state of the entity.
 
 This distinction allows an action to be visible but temporarily unavailable for execution. Visibility alone should never be considered an execution authorization.
 

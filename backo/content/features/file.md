@@ -17,7 +17,7 @@ Backo provides two file types:
 | `BlobFile()` | Embeds binary content directly into the data structure. Suitable for small files. |
 | `File()` | Delegates binary storage to a dedicated `FileConnector`, independently of the collection's database. |
 
-Files support standard field options, MIME type restrictions, maximum size validation and automatic metadata management, including filename, content type, size and unique identifier.
+Files support standard field options, MIME type restrictions, maximum size validation and automatic metadata management, including filename, content type, size, and unique identifier.
 
 Backo also supports two storage locations: a working connector for file processing and an optional permanent storage connector.
 
@@ -61,4 +61,4 @@ GET /myApp/authors/<id>/picture
 
 File handling is available across standard CRUD operations and custom actions.
 
-By combining declarative file modeling, configurable storage, validation and automatic RESTful API integration, Backo provides a unified approach to managing structured data and binary content.
+By combining declarative file modeling, configurable storage, validation, and automatic RESTful API integration; Backo provides a unified approach to managing structured data and binary content.

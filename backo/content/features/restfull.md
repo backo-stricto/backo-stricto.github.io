@@ -14,7 +14,7 @@ The fundamental principle is to define the data model once and use it as the fou
 
 Backo relies on three main components:
 
-- `Item`: defines the structure, types, constraints and behavior of an entity.
+- `Item`: defines the structure, types, constraints, and behavior of an entity.
 - `Collection`: associates a data model with a persistence mechanism.
 - `Backoffice`: centralizes collections and generates the corresponding HTTP routes.
 
@@ -75,7 +75,7 @@ flowchart LR
     F --> G[(Database)]
 {% </devlab.diagram> %}
 
-Backo connects HTTP requests to its ORM, centralizing the processing of incoming data, access control, business constraints, persistence and error handling.
+Backo connects HTTP requests to its ORM, centralizing the processing of incoming data, access control, business constraints, persistence, and error handling.
 
 This architecture keeps the API independent of the underlying database technology.
 

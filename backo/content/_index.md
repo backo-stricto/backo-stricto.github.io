@@ -20,11 +20,11 @@ actions = [
 type = "learn"
 eyebrow = "Features"
 title = "This is low code"
-description = "More describe than code your backend in python. Just the business code."
+description = "Describe rather than code your backend in python. Create only the  business logic."
 items = [
-  { kicker = "ORM", title = "Object-Relational Mapping", description = "Store Datas in collections with links between them.", path = "@/features/orm.md" },
-  { kicker = "RESTFul API", title = "application programming interface (API)", description = "Build the API following the design principles of the REST.", path = "@/features/restfull.md" },
-  { kicker = "Storage abstraction", title = "Use major opensource databases", description = "Store datas in a lot of kind of databases.", path = "@/features/database/_index.md" },
+  { kicker = "ORM", title = "Object-Relational Mapping", description = "Store data in collections with links between them.", path = "@/features/orm.md" },
+  { kicker = "RESTFul API", title = "Application programming interface (API)", description = "Build the API following the REST design principles.", path = "@/features/restfull.md" },
+  { kicker = "Storage abstraction", title = "Use major opensource databases", description = "Store data in most kinds of databases.", path = "@/features/database/_index.md" },
   { kicker = "RBAC - RLAC", title = "Precise right management", description = "Role-Based Access Control (RBAC) and Row-Level Access Control (RLAC) embedded.", path = "@/features/_index.md" },
 ]
 
@@ -35,9 +35,9 @@ eyebrow = "Quickstart"
 title = "From scratch to your backend"
 items = [
   { title = "Install backo", description = "Install the python package." },
-  { title = "backo-init", description = "Launch backo-init script and answers few questions. It will create all .py files." },
-  { title = "backoffice.py", description = "Launch backoffice.py. You have your first running backend !" },
-  { title = "Modify", description = "Edit and modify .py files for adaptation." },
+  { title = "backo_init", description = "Launch backo_init script and answers few questions. It will create all the necessary .py files." },
+  { title = "main.py", description = "Launch main.py. You have your first running backend !" },
+  { title = "Modify", description = "Edit and modify .py files to suit your needs." },
 ]
 
 
