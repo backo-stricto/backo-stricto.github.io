@@ -1,6 +1,6 @@
 +++
 title = "Stricto"
-description = "Full Stricto documentation on readthedocs.()"
+description = "Full Stricto documentation on readthedocs."
 weight = 3
 
 [extra]

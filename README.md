@@ -1,7 +1,7 @@
 # website for backo
 
 
-[https://backo-stricto.github.io/](https://backo-stricto.github.io/)
+[https://backo.org/](https://backo.orgS/)
 
 
 ## Installation and build
