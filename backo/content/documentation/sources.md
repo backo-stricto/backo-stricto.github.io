@@ -1,5 +1,5 @@
 +++
-title = "Source"
+title = "Sources"
 description = "Source code on Github.S"
 weight = 10
 

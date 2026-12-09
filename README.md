@@ -1,7 +1,7 @@
 # website for backo
 
 
-[https://backo.org/](https://backo.orgS/)
+[https://backo.org/](https://backo.org/)
 
 
 ## Installation and build

@@ -1,7 +1,7 @@
 +++
-title = "Backo"
+title = "Backo doc"
 description = "Full Backo documentation on readthedocs."
-weight = 2
+weight = 3
 
 [extra]
 icon = "external-link"

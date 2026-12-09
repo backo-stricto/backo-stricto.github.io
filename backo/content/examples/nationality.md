@@ -220,7 +220,7 @@ class MyDBRestfullConnector(
         raise DBError("MyDBRestfullConnector doenst implement delete_by_id() method")
 
     def get_by_id(self, _id: str) -> dict:
-        """See :func:`DBConnector.get_by_id`"""
+        """See :func:`DBHandler.get_by_id`"""
         return self._internal_get_by_id(
             _id,
             endpoint="alpha",
@@ -235,7 +235,7 @@ class MyDBRestfullConnector(
         num_of_element_to_skip: int = 0,
         sort_object: list[str] = None,
     ) -> list:
-        """See :func:`DBConnector.select`
+        """See :func:`DBHandler.select`
 
         Params ``select_filter`` and ``projection`` are not used
 

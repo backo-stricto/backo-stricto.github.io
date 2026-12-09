@@ -1,5 +1,5 @@
 +++
-title = "Stricto"
+title = "Stricto doc"
 description = "Full Stricto documentation on readthedocs."
 weight = 3
 
