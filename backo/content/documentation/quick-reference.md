@@ -105,7 +105,7 @@ product = Item({
 | `required` / `require` | False | Non-null requirement |
 | `description` | None | Schema annotation |
 | `default` | None | Literal or factory |
-| `enum` / `union` / `in` | None | Allowed values or predicate |
+| `enum` / `union` | None | Allowed values or predicate |
 | `transform` | None | Normalize incoming data |
 | `constraint` | None | One validation rule |
 | `constraints` | None | Multiple validation rules |
@@ -118,22 +118,26 @@ product = Item({
 | `views` / `view` | [] | Projection membership |
 | `meta_data_handler` | `StandardMetaDataHandler()` (as documented) | Item metadata policy, not an ordinary scalar option |
 
-Documentation uses conflicting spelling for some options; examples predominantly use `require` and `views`. `in` is a Python reserved word: use `enum` or `union` rather than `in=`.
 
 ### Type-specific options
 
 | Type | Options | Default | Effect |
 |---|---|---|---|
-| Int | `min`, `minimum`, `max`, `maximum` | None | Numeric bounds |
+| Int | `min`, `max` | None | Numeric bounds |
 | Float | `min`, `max` | None | Numeric bounds |
-| String | `pattern`, `regexp` | None | Regex rule |
+| String | `pattern` / `regexp` | None | Regex rule |
 | String | `patterns` | None | Multiple regex rules |
-| List | `min`, `minimum`, `max`, `maximum` | None | Element count bounds |
-| List | `uniq` | None | Disallow duplicates when true |
-| Ref / RefsList | `coll`, `field` | None | Relationship target and inverse |
-| RefsList | `ods`, `ofs` | See chapter 5 | Deletion/filling policies |
+| List | `min`, `max` | None | Element count bounds |
+| List | `uniq` | False | Disallow duplicates when True |
+| Ref / RefsList | `coll`* | None | Relationship target collection |
+| Ref / RefsList | `field` | None |Inverse field in the targeted collection |
+| RefsList | `ods`, `ofs` | See documentation | Deletion/filling policies |
 | File / BlobFile | `mime_types`, `max_size` | None | MIME and size limits |
-| File | `work_connector`, `storage_connector` | None | Storage configuration |
+| File | `work_connector`*, `storage_connector` | None | Storage configuration |
+
+
+'*' mean mandatory
+
 
 No additional field options are explicitly listed in the consulted guides for Bool, Bytes, Datetime, Dict, Tuple or In. This is coverage of documented options, not an audit of every accepted runtime keyword.
 
@@ -154,7 +158,9 @@ model = Item({
 })
 ```
 
-Callback arguments may be selected by name; the guides show root-object, value and previous-value parameters. Computation can watch a path or a list of paths. Avoid database queries from computed callbacks to prevent recursion. Backo normally recomputes calculated fields on load; `views=['save']` is documented for persistence (the guide also uses singular `view`).
+Callback arguments may be selected by name; the guides show root-object, value and previous-value parameters. 
+
+Computation can watch a path or a list of paths. Avoid database queries from computed callbacks to prevent recursion. Backo normally recomputes calculated fields on load; `views=['save']` is documented for persistence (the guide also uses singular `view`).
 
 ### Events
 
@@ -175,13 +181,20 @@ model = Item({'name': String()}, on=[('saved', audit)])
 
 Stricto also supports custom `trigg('event')` and subscriptions such as `('change', audit, '$.name')`.
 
-### Views, metadata and object methods
 
-`views=['summary']` explicitly includes a field; `views=['!summary']` excludes it. `get_view('summary')` includes unmarked fields; `get_view('+summary')` selects explicitly included ones.
+### Useful methods
 
-Metadata alternatives described by Backo: empty metadata; `TimeMetaDataHandler` (`_meta.ctime`, `_meta.mtime`); `TimeUserMetaDataHandler` (also `_meta.created_by` and `_meta.modified_by`, containing `_id` and `login`). Metadata is server-managed.
+| Methode | description | example |
+|---|---|---|
+| `set(data)` | set the value and recompute everything | a=String() a.set("hello") |
+| `set_value(data)` |  set the value without recomputation and check | a=String() a.set_value("hello") |
+| `get_value()` | return the value | a.get_value() |
+| `get_encoded()` | return the value encoded for json | date.get_encoded() |
+| `select(path)` | get the sub-object by path | book.select("$.author.name") |
+| `copy()` | copy the object | |
+| `check(value)` | check if the given value is compliant | a=String() a.check(42) |
 
-Useful Stricto methods: `set(data)`, `get_value()`, `get_encoded()`, `select(path)`, `multi_select(paths)`, `patch('replace', path, value)`, `get_view(name)`, `copy()`, `check(value)`. Backo lifecycle methods include `load()`, `create()`, `save()`, `delete()`.
+And Backo lifecycle methods include `load()`, `create()`, `save()`, `delete()`.
 
 Sources: [Backo Item](https://backo.readthedocs.io/en/latest/Item.html), [Stricto types and functions](https://stricto.readthedocs.io/en/latest/readme.html#types), [Stricto API](https://stricto.readthedocs.io/en/latest/api_reference.html).
 
@@ -204,7 +217,7 @@ author_model = Item({
 
 | Pair | Cardinality |
 |---|---|
-| `Ref` / `Ref` | One-to-one, optionally absent |
+| `Ref` / `Ref` | One-to-one |
 | `Ref` / `RefsList` | One-to-many |
 | `RefsList` / `RefsList` | Many-to-many |
 
@@ -216,7 +229,7 @@ author_model = Item({
 | `ofs` | RefsList | `FillStrategy.FILL` |
 | `ods` | RefsList | `DeleteStrategy.MUST_BE_EMPTY` |
 
-`Ref` stores a target identifier as a string. `RefsList` exposes a list of identifiers when filled. The guide also documents String field options for references.
+`Ref` stores a target identifier as a string. `RefsList` exposes a list of identifiers when filled.
 
 | Strategy | Effect |
 |---|---|
